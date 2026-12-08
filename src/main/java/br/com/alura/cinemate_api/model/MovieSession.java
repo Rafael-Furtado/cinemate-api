@@ -8,7 +8,7 @@ import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "movie_sessions")
+@Table(name = "movies_sessions")
 public class MovieSession {
 
     @Id

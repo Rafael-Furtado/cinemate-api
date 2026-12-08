@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100e16">
+    <title>CineMate · Chat de filmes</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="chat.js" defer></script>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar" id="sidebar" aria-label="Conversas">
+            <button class="new-chat" id="new-chat" type="button">
+                <span class="icon icon-plus" aria-hidden="true"></span> Novo chat
+            </button>
+            <div class="history">
+                <h2>Conversas</h2>
+                <ul id="chat-list"></ul>
+            </div>
+        </aside>
+        <button class="backdrop" id="backdrop" type="button" tabindex="-1" aria-label="Fechar conversas" hidden></button>
+
+        <main class="main">
+            <header class="topbar">
+                <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Abrir conversas"
+                        aria-controls="sidebar" aria-expanded="false">
+                    <span class="icon icon-panel" aria-hidden="true"></span>
+                </button>
+                <div class="brand">
+                    <span class="brand-icon">
+                        <img class="cinemate-logo" src="assets/images/logo-no-background.webp" alt="">
+                    </span>
+                    <span>Cine<span class="brand-accent">Mate</span></span>
+                </div>
+            </header>
+
+            <section class="chat-scroll" id="chat-scroll" aria-label="Conversa atual" tabindex="0">
+                <div id="messages" class="messages" role="log" aria-label="Mensagens" aria-relevant="additions"></div>
+            </section>
+
+            <div class="chat-input-area" id="chat-input-area">
+                <section class="welcome" id="welcome">
+                    <div class="welcome-mark">
+                        <img class="cinemate-logo" src="assets/images/logo-no-background.webp" alt="">
+                    </div>
+                    <h1>Qual vai ser o <em>filme de hoje?</em></h1>
+                    <p>Conte o que você quer assistir. Eu busco no catálogo do CineMate.</p>
+                </section>
+
+                <form class="composer" id="composer">
+                    <div class="feedback" id="feedback" hidden>
+                        <span id="feedback-text" role="status"></span>
+                        <button id="retry-history" class="retry-history" type="button" hidden>Tentar novamente</button>
+                    </div>
+                    <div class="composer-box">
+                        <textarea id="message" aria-label="Sua mensagem" placeholder="O que você quer assistir?"
+                                  rows="1" maxlength="1500" required></textarea>
+                        <button class="send" type="submit" id="send" aria-label="Enviar mensagem" disabled>
+                            <span class="icon icon-arrow" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="suggestions" id="suggestions" aria-label="Sugestões para começar">
+                    <button type="button" data-prompt="Quero assistir a um filme de ação no cinema. O que você recomenda?">
+                        <span class="icon icon-ticket" aria-hidden="true"></span> Em cartaz
+                    </button>
+                    <button type="button" data-prompt="Indique uma comédia para assistir no streaming.">
+                        <span class="icon icon-play" aria-hidden="true"></span> Comédia no streaming
+                    </button>
+                    <button type="button" data-prompt="Me surpreenda com um filme do catálogo.">
+                        <span class="icon icon-spark" aria-hidden="true">✦</span> Me surpreenda
+                    </button>
+                </div>
+                <noscript>Ative o JavaScript para conversar com o CineMate.</noscript>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
